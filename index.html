@@ -1,0 +1,315 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // الطلبات: الزبون يستطيع إنشاء طلب فقط
+    // المسؤول المسجل يستطيع قراءة وتعديل وحذف الطلبات
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // إعدادات المطعم مثل المقاعد
+    // الجميع يستطيع القراءة، والمسؤول فقط يستطيع التعديل
+    match /restaurant/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}<script type="module">
+  import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDWVZ3KAWCtI2pVZrH3wrKTO8e8sfvjZ04",
+    authDomain: "fast-food-ebbaa.firebaseapp.com",
+    projectId: "fast-food-ebbaa",
+    storageBucket: "fast-food-ebbaa.firebasestorage.app",
+    messagingSenderId: "548545280186",
+    appId: "1:548545280186:web:812eb6396d6382b3582a83"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.loginAdmin = async function () {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("تم تسجيل الدخول بنجاح");
+    } catch (error) {
+      console.error(error);
+      alert("فشل تسجيل الدخول: " + error.code);
+    }
+  };
+</script>
+<script type="module">
+  import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDWVZ3KAWCtI2pVZrH3wrKTO8e8sfvjZ04",
+    authDomain: "fast-food-ebbaa.firebaseapp.com",
+    projectId: "fast-food-ebbaa",
+    storageBucket: "fast-food-ebbaa.firebasestorage.app",
+    messagingSenderId: "548545280186",
+    appId: "1:548545280186:web:812eb6396d6382b3582a83"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.loginAdmin = async function () {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("تم تسجيل الدخول بنجاح");
+    } catch (error) {
+      console.error(error);
+      alert("فشل تسجيل الدخول: " + error.code);
+    }
+  };
+</script><script type="module">
+  import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDWVZ3KAWCtI2pVZrH3wrKTO8e8sfvjZ04",
+    authDomain: "fast-food-ebbaa.firebaseapp.com",
+    projectId: "fast-food-ebbaa",
+    storageBucket: "fast-food-ebbaa.firebasestorage.app",
+    messagingSenderId: "548545280186",
+    appId: "1:548545280186:web:812eb6396d6382b3582a83"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.loginAdmin = async function () {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("تم تسجيل الدخول بنجاح");
+    } catch (error) {
+      console.error(error);
+      alert("فشل تسجيل الدخول: " + error.code);
+    }
+  };
+</script><script type="module">
+  import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDWVZ3KAWCtI2pVZrH3wrKTO8e8sfvjZ04",
+    authDomain: "fast-food-ebbaa.firebaseapp.com",
+    projectId: "fast-food-ebbaa",
+    storageBucket: "fast-food-ebbaa.firebasestorage.app",
+    messagingSenderId: "548545280186",
+    appId: "1:548545280186:web:812eb6396d6382b3582a83"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.loginAdmin = async function () {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("تم تسجيل الدخول بنجاح");
+    } catch (error) {
+      console.error(error);
+      alert("فشل تسجيل الدخول: " + error.code);
+    }
+  };
+</script><script type="module">
+  import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDWVZ3KAWCtI2pVZrH3wrKTO8e8sfvjZ04",
+    authDomain: "fast-food-ebbaa.firebaseapp.com",
+    projectId: "fast-food-ebbaa",
+    storageBucket: "fast-food-ebbaa.firebasestorage.app",
+    messagingSenderId: "548545280186",
+    appId: "1:548545280186:web:812eb6396d6382b3582a83"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.loginAdmin = async function () {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("تم تسجيل الدخول بنجاح");
+    } catch (error) {
+      console.error(error);
+      alert("فشل تسجيل الدخول: " + error.code);
+    }
+  };
+</script><script type="module">
+  import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDWVZ3KAWCtI2pVZrH3wrKTO8e8sfvjZ04",
+    authDomain: "fast-food-ebbaa.firebaseapp.com",
+    projectId: "fast-food-ebbaa",
+    storageBucket: "fast-food-ebbaa.firebasestorage.app",
+    messagingSenderId: "548545280186",
+    appId: "1:548545280186:web:812eb6396d6382b3582a83"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.loginAdmin = async function () {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("تم تسجيل الدخول بنجاح");
+    } catch (error) {
+      console.error(error);
+      alert("فشل تسجيل الدخول: " + error.code);
+    }
+  };
+</script><script type="module">
+  import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  import {
+    getFirestore
+  } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDWVZ3KAWCtI2pVZrH3wrKTO8e8sfvjZ04",
+    authDomain: "fast-food-ebbaa.firebaseapp.com",
+    projectId: "fast-food-ebbaa",
+    storageBucket: "fast-food-ebbaa.firebasestorage.app",
+    messagingSenderId: "548545280186",
+    appId: "1:548545280186:web:812eb6396d6382b3582a83"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.loginAdmin = async function () {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert("تم تسجيل الدخول بنجاح");
+    } catch (error) {
+      console.error(error);
+      alert("فشل تسجيل الدخول: " + error.code);
+    }
+  };
+</script>
